@@ -1,3 +1,7 @@
+## [1.6.4] - 2026-12-01
+
+- Selectively backport hosted exact-image builds, verified artifact download with retry, host lease, dedicated runner and SLO telemetry. Preserve master business baseline and runtime gates.
+
 # Changelog
 
 ## [1.2.1] - 2026-11-05
