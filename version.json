@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuditLogsService",
-  "version": "1.6.3",
-  "ecosystemVersion": "1.162.4",
-  "releaseId": "DH-20261201-DEPLOY-HOSTED-BUILD-WAVE2",
+  "version": "1.7.0",
+  "ecosystemVersion": "1.181.0",
+  "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261201-DEPLOY-HOSTED-BUILD-WAVE2"
+  "businessReleaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN"
 }

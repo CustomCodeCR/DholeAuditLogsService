@@ -22,13 +22,25 @@ public sealed class ServiceDbContext(DbContextOptions<ServiceDbContext> options,
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         AppendRealtimeAuditInvalidations();
+        AppendAnalyticsChanges();
         return base.SaveChangesAsync(cancellationToken);
     }
 
     public override int SaveChanges()
     {
         AppendRealtimeAuditInvalidations();
+        AppendAnalyticsChanges();
         return base.SaveChanges();
+    }
+
+    private void AppendAnalyticsChanges()
+    {
+        if (!AnalyticsChange.IsEnabled(realtimeConfiguration)) return;
+        ChangeTracker.DetectChanges();
+        foreach (var entry in ChangeTracker.Entries<AuditEvent>()
+            .Where(x => x.State == EntityState.Added).ToArray())
+            if (entry.Entity.Id != Guid.Empty)
+                OutboxMessages.Add(AnalyticsChange.Create(entry.Entity.Id,DateTimeOffset.UtcNow));
     }
 
     private void AppendRealtimeAuditInvalidations()
