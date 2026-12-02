@@ -1,3 +1,7 @@
+## [1.7.0] - 2026-12-02
+
+- Add opt-in create-only audit change hints through the existing transactional Outbox. No audit contents, actors, IP addresses or before/after values. No change to existing realtime routing. Owner reconciliation, retention and CI/staging pending.
+
 ## [1.6.3] - 2026-12-01
 
 - Offload staging image builds to GitHub-hosted CI, verify exact commit artifacts and retain existing host lease and runtime validation. Candidate only; production unchanged.

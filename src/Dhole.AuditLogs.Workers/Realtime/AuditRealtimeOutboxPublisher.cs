@@ -19,7 +19,9 @@ public sealed class AuditRealtimeOutboxPublisher(
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        if (!AuditRealtimeInvalidation.IsEnabled(config))
+        var realtimeEnabled = AuditRealtimeInvalidation.IsEnabled(config);
+        var analyticsEnabled = AnalyticsChange.IsEnabled(config);
+        if (!realtimeEnabled && !analyticsEnabled)
             return;
         while (!stoppingToken.IsCancellationRequested)
         {
@@ -29,7 +31,8 @@ public sealed class AuditRealtimeOutboxPublisher(
                 var db = scope.ServiceProvider.GetRequiredService<ServiceDbContext>();
                 var publisher = scope.ServiceProvider.GetRequiredService<IRedisStreamPublisher>();
                 var messages = await db.OutboxMessages
-                    .Where(m => m.EventName == AuditRealtimeInvalidation.Type &&
+                    .Where(m => ((realtimeEnabled && m.EventName == AuditRealtimeInvalidation.Type) ||
+                        (analyticsEnabled && m.EventName == AnalyticsChange.EventName)) &&
                         (m.Status == OutboxMessageStatus.Pending ||
                          (m.Status == OutboxMessageStatus.Failed && m.RetryCount < 10)))
                     .OrderBy(m => m.CreatedAtUtc)
@@ -43,7 +46,8 @@ public sealed class AuditRealtimeOutboxPublisher(
                         var json = JsonSerializer.Deserialize<JsonElement>(message.PayloadJson);
                         await publisher.PublishAsync(new RedisStreamMessage
                         {
-                            StreamName = AuditRealtimeInvalidation.Stream,
+                            StreamName = message.EventName == AnalyticsChange.EventName
+                                ? AnalyticsChange.ResolveStream(config) : AuditRealtimeInvalidation.Stream,
                             MessageType = message.EventName,
                             Payload = json,
                             Headers = new Dictionary<string, string>
