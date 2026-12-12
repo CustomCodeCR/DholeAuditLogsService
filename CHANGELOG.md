@@ -1,3 +1,7 @@
+## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Breaking candidate: seven independent audit read scopes for listing, summary, detail and histories. Keep Pricing's existing rate-view prerequisite and immutable audit/outbox behavior. Navigation telemetry and internal route inventory remain unchanged pending cross-service review. Auth and Web coordination required.
+
 ## [1.6.3] - 2026-12-01
 
 - Offload staging image builds to GitHub-hosted CI, verify exact commit artifacts and retain existing host lease and runtime validation. Candidate only; production unchanged.
