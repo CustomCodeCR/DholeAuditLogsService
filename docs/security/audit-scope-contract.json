@@ -1,0 +1,71 @@
+{
+  "status": "candidate",
+  "baseRoute": "/api/auditlogs/events",
+  "endpoints": [
+    {
+      "method": "GET",
+      "relativeRoute": "/",
+      "scope": "dhole.auditlogs.events.view",
+      "previousScope": "auditlogs.events.view",
+      "additionalPrerequisites": []
+    },
+    {
+      "method": "GET",
+      "relativeRoute": "/summary",
+      "scope": "dhole.auditlogs.events.view-summary",
+      "previousScope": "auditlogs.events.view",
+      "additionalPrerequisites": []
+    },
+    {
+      "method": "GET",
+      "relativeRoute": "/entity-history",
+      "scope": "dhole.auditlogs.entity-history.view",
+      "previousScope": "auditlogs.entity-history.view",
+      "additionalPrerequisites": []
+    },
+    {
+      "method": "GET",
+      "relativeRoute": "/user-history/{userId}",
+      "scope": "dhole.auditlogs.user-history.view",
+      "previousScope": "auditlogs.user-history.view",
+      "additionalPrerequisites": []
+    },
+    {
+      "method": "GET",
+      "relativeRoute": "/correlation-history/{correlationId}",
+      "scope": "dhole.auditlogs.correlation-history.view",
+      "previousScope": "auditlogs.events.view",
+      "additionalPrerequisites": []
+    },
+    {
+      "method": "GET",
+      "relativeRoute": "/pricing-rate-history/{rateId}",
+      "scope": "dhole.auditlogs.pricing-rate-history.view",
+      "previousScope": "pricing.rate.view",
+      "additionalPrerequisites": [
+        "pricing.rate.view"
+      ]
+    },
+    {
+      "method": "GET",
+      "relativeRoute": "/{auditEventId}",
+      "scope": "dhole.auditlogs.events.view-detail",
+      "previousScope": "auditlogs.events.view",
+      "additionalPrerequisites": []
+    }
+  ],
+  "unmigrated": [
+    {
+      "route": "POST /api/auditlogs/access",
+      "reason": "Authenticated security telemetry for all existing users; baseline grant design must preserve coverage before requiring a scope."
+    },
+    {
+      "route": "GET /api/internal/third-party-route-catalog",
+      "reason": "Cross-service inventory authorization to be coordinated with Integrations."
+    }
+  ],
+  "notImplemented": [
+    "export: no mapped endpoint found",
+    "edit/delete: audit records are append-only"
+  ]
+}
