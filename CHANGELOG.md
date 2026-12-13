@@ -1,3 +1,7 @@
+## [2.1.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 41: require AuditLogs-specific machine route inventory capability, retain explicit authentication and deny human, legacy, wildcard and conflicting subject claims. Preserve audit reads, Pricing prerequisites, append-only records and outbox behavior. Coordinated Gateway CI and authenticated staging pending.
+
 ## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Breaking candidate: seven independent audit read scopes for listing, summary, detail and histories. Keep Pricing's existing rate-view prerequisite and immutable audit/outbox behavior. Navigation telemetry and internal route inventory remain unchanged pending cross-service review. Auth and Web coordination required.
