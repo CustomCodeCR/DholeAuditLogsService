@@ -38,6 +38,10 @@ builder.Services.AddApplication();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddAuditLogsWorker(builder.Configuration);
 
+Dhole.WorkerHealth.WorkerReadiness.Install(builder.Services, "auditlogs-workers");
+Dhole.WorkerHealth.StreamReadiness.Install(builder.Services, builder.Configuration);
+if (Dhole.AuditLogs.Persistence.Messaging.AuditRealtimeInvalidation.IsEnabled(builder.Configuration))
+    Dhole.WorkerHealth.WorkerReadiness.Require("realtime-outbox", 120);
 var host = builder.Build();
 
 await host.RunAsync();
