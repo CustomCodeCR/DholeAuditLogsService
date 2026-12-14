@@ -35,6 +35,7 @@ public sealed class AuditRealtimeOutboxPublisher(
                     .OrderBy(m => m.CreatedAtUtc)
                     .Take(25)
                     .ToListAsync(stoppingToken);
+                var cycleFailed = false;
                 foreach (var message in messages)
                 {
                     stoppingToken.ThrowIfCancellationRequested();
@@ -63,6 +64,7 @@ public sealed class AuditRealtimeOutboxPublisher(
                     }
                     catch (Exception failure)
                     {
+                        cycleFailed = true;
                         message.RetryCount++;
                         message.Status = OutboxMessageStatus.Failed;
                         message.ErrorMessage = failure.GetType().Name;
@@ -71,6 +73,7 @@ public sealed class AuditRealtimeOutboxPublisher(
                     }
                 }
                 await db.SaveChangesAsync(stoppingToken);
+                Dhole.WorkerHealth.WorkerReadiness.Record("realtime-outbox", !cycleFailed);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
@@ -78,6 +81,7 @@ public sealed class AuditRealtimeOutboxPublisher(
             }
             catch (Exception failure)
             {
+                Dhole.WorkerHealth.WorkerReadiness.Record("realtime-outbox", false);
                 logger.LogWarning("Audit realtime publisher retry after {FailureType}",
                     failure.GetType().Name);
             }
