@@ -89,7 +89,7 @@ public static class AuditEventEndpoints
                     return EndpointResults.FromPaged(result);
                 }
             )
-            .RequireScope(AuditLogsScopeNames.EventsView);
+            .RequireScope(AuditLogsScopeNames.EventsList);
 
         group
             .MapGet(
@@ -158,7 +158,7 @@ public static class AuditEventEndpoints
                     return EndpointResults.Ok(result);
                 }
             )
-            .RequireScope(AuditLogsScopeNames.EventsView);
+            .RequireScope(AuditLogsScopeNames.EventsSummary);
 
         group
             .MapGet(
@@ -190,7 +190,7 @@ public static class AuditEventEndpoints
                     return EndpointResults.FromResult(result, httpContext);
                 }
             )
-            .RequireScope(AuditLogsScopeNames.EntityHistoryView);
+            .RequireScope(AuditLogsScopeNames.EntityHistory);
 
         group
             .MapGet(
@@ -221,7 +221,7 @@ public static class AuditEventEndpoints
                     return EndpointResults.FromResult(result, httpContext);
                 }
             )
-            .RequireScope(AuditLogsScopeNames.UserHistoryView);
+            .RequireScope(AuditLogsScopeNames.UserHistory);
 
         group
             .MapGet(
@@ -252,7 +252,7 @@ public static class AuditEventEndpoints
                     return EndpointResults.FromResult(result, httpContext);
                 }
             )
-            .RequireScope(AuditLogsScopeNames.EventsView);
+            .RequireScope(AuditLogsScopeNames.CorrelationHistory);
 
         group
             .MapGet(
@@ -282,7 +282,7 @@ public static class AuditEventEndpoints
                     return EndpointResults.Ok(history);
                 }
             )
-            .RequireScope(AuditLogsScopeNames.PricingRateView);
+            .RequireScope(AuditLogsScopeNames.PricingHistory).RequireScope(AuditLogsScopeNames.PricingRateView);
 
         group
             .MapGet(
@@ -313,7 +313,7 @@ public static class AuditEventEndpoints
                     return EndpointResults.FromResult(result, httpContext);
                 }
             )
-            .RequireScope(AuditLogsScopeNames.EventsView);
+            .RequireScope(AuditLogsScopeNames.EventDetail);
 
         return app;
     }
