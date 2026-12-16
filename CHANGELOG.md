@@ -1,3 +1,7 @@
+## [2.1.4] - 2026-12-15
+
+- Align component and native build metadata with coordinated Dhole 7.9.5 recovery; preserve existing application behavior and require CI/staging before production promotion.
+
 ## [2.1.3] - 2026-12-14
 
 - Report real Redis consumer and enabled realtime outbox cycle outcomes, including failed events, through the shared worker readiness contract. Reuse native health checks without exposing network ports. CI/staging pending.
